@@ -1,0 +1,14 @@
+# Gym Workout Tracker
+
+A full-stack web application for recording gym workouts and tracking progress over time.
+
+## Technology Stack
+
+- ASP.NET Core
+- Angular
+- PostgreSQL
+- Docker
+
+## Project Status
+
+The project is currently under development as part of the WeDoSoftware selection process.
