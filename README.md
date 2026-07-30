@@ -215,27 +215,18 @@ docker compose config
 
 ---
 
-## 🌿 Git Workflow
+## 🎯 Project Principles
 
-```text
-main
-└── develop
-    ├── feat/project-foundation
-    ├── feat/authentication
-    ├── feat/workout-management
-    └── feat/progress-tracking
-```
+This project is being developed with a strong focus on software engineering best practices.
 
-Example commit messages:
-
-```text
-chore: establish project foundation
-feat: implement user authentication
-feat: add workout management
-feat: implement monthly progress tracking
-test: add workout service tests
-docs: update project documentation
-```
+- Clean Architecture
+- SOLID principles
+- Separation of Concerns
+- Dependency Injection
+- RESTful API design
+- Conventional Commits
+- Feature Branch Workflow
+- Testable and maintainable code
 
 ---
 
@@ -244,8 +235,8 @@ docs: update project documentation
 - [x] Initialize repository
 - [x] Create backend solution structure
 - [x] Add Docker Compose and PostgreSQL
-- [ ] Complete Angular foundation
-- [ ] Implement authentication
+- [x] Complete Angular foundation
+- [x] Implement authentication
 - [ ] Implement workout management
 - [ ] Implement monthly progress tracking
 - [ ] Add unit and integration tests
