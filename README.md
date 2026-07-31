@@ -46,7 +46,6 @@ Supported categories initially include:
 - Cardio
 - Strength Training
 - Flexibility
-- Other
 
 ### Progress Tracking
 
@@ -64,19 +63,14 @@ Users can select a month and review weekly statistics:
 The backend follows a layered **modular monolith** architecture.
 
 ```text
-GymTracker.Api
-    ↓
-GymTracker.Application
-    ↓
-GymTracker.Domain
-
-GymTracker.Api
-    ↓
-GymTracker.Infrastructure
-    ↓
-GymTracker.Application
-    ↓
-GymTracker.Domain
+               GymTracker.Api
+              /             \
+             ▼               ▼
+GymTracker.Application   GymTracker.Infrastructure
+             │               │
+             └───────┬───────┘
+                     ▼
+             GymTracker.Domain
 ```
 
 | Project                     | Responsibility                            |
@@ -86,7 +80,9 @@ GymTracker.Domain
 | `GymTracker.Infrastructure` | Database access and authentication        |
 | `GymTracker.Api`            | HTTP API, middleware and configuration    |
 
-The project aims to follow SOLID principles, separation of concerns, clean code and dependency inversion.
+The application follows a layered architecture where business logic remains independent of infrastructure concerns.
+
+Authentication is implemented using ASP.NET Core Identity, while domain entities remain isolated from framework-specific implementations.
 
 ---
 
@@ -129,7 +125,7 @@ gym-workout-tracker/
 
 ### Frontend
 
-- Angular
+- Angular 21
 - TypeScript
 - SCSS
 - Reactive Forms
@@ -162,9 +158,17 @@ cd gym-workout-tracker
 
 ### Start PostgreSQL
 
+PowerShell
+
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d
+```
+
+Bash
+
+```bash
+cp .env.example .env
 ```
 
 ### Run the Backend
@@ -188,9 +192,37 @@ The frontend is typically available at:
 http://localhost:4200
 ```
 
+The backend API is typically available at:
+
+```text
+http://localhost:5101
+```
+
+Interactive API documentation is available at:
+
+```text
+http://localhost:5101/swagger
+```
+
+---
+
+## ⚙️ Environment Variables
+
+The application uses the following environment variables for local development.
+
+| Variable          | Description              |
+| ----------------- | ------------------------ |
+| POSTGRES_DB       | PostgreSQL database name |
+| POSTGRES_USER     | PostgreSQL username      |
+| POSTGRES_PASSWORD | PostgreSQL password      |
+| POSTGRES_HOST     | PostgreSQL host          |
+| POSTGRES_PORT     | PostgreSQL port          |
+
 ---
 
 ## 🧪 Quality Checks
+
+The backend test suite includes both unit and integration tests.
 
 Run backend checks:
 
@@ -215,18 +247,13 @@ docker compose config
 
 ---
 
-## 🎯 Project Principles
+## 💡 Design Decisions
 
-This project is being developed with a strong focus on software engineering best practices.
+The project intentionally avoids a generic repository pattern.
 
-- Clean Architecture
-- SOLID principles
-- Separation of Concerns
-- Dependency Injection
-- RESTful API design
-- Conventional Commits
-- Feature Branch Workflow
-- Testable and maintainable code
+Each aggregate exposes only the operations it actually requires, keeping the persistence layer focused on business use cases rather than generic CRUD abstractions.
+
+Authentication is implemented using ASP.NET Core Identity, while business entities remain independent from Identity-specific concerns.
 
 ---
 
@@ -237,9 +264,9 @@ This project is being developed with a strong focus on software engineering best
 - [x] Add Docker Compose and PostgreSQL
 - [x] Complete Angular foundation
 - [x] Implement authentication
-- [ ] Implement workout management
+- [x] Implement workout management
 - [ ] Implement monthly progress tracking
-- [ ] Add unit and integration tests
+- [x] Add unit and integration tests
 - [ ] Complete responsive UI
 - [ ] Record application demo
 
@@ -247,9 +274,9 @@ This project is being developed with a strong focus on software engineering best
 
 ## 📌 Status
 
-The project is currently in the **foundation phase**.
+The backend currently includes a complete authentication flow together with workout management.
 
-Core application features are still under development.
+Monthly progress tracking and the Angular frontend are currently under active development.
 
 ---
 
