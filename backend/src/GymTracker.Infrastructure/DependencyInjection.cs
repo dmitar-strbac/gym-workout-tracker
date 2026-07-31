@@ -1,9 +1,11 @@
 using GymTracker.Application.Common.Interfaces;
+using GymTracker.Application.Progress.Interfaces;
 using GymTracker.Application.Workouts.Interfaces;
-using GymTracker.Infrastructure.Workouts;
 using GymTracker.Infrastructure.Authentication;
 using GymTracker.Infrastructure.Identity;
 using GymTracker.Infrastructure.Persistence;
+using GymTracker.Infrastructure.Progress;
+using GymTracker.Infrastructure.Workouts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -74,6 +76,10 @@ public static class DependencyInjection
         services.AddScoped<
             IWorkoutRepository,
             WorkoutRepository>();
+
+        services.AddScoped<
+            IProgressQuery,
+            ProgressQuery>();
 
         return services;
     }
