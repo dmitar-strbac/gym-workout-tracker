@@ -1,4 +1,6 @@
 using GymTracker.Application.Common.Interfaces;
+using GymTracker.Application.Workouts.Interfaces;
+using GymTracker.Infrastructure.Workouts;
 using GymTracker.Infrastructure.Authentication;
 using GymTracker.Infrastructure.Identity;
 using GymTracker.Infrastructure.Persistence;
@@ -68,6 +70,10 @@ public static class DependencyInjection
 
         services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<ITokenService, JwtTokenService>();
+
+        services.AddScoped<
+            IWorkoutRepository,
+            WorkoutRepository>();
 
         return services;
     }

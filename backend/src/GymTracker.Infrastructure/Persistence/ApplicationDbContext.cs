@@ -1,3 +1,4 @@
+using GymTracker.Domain.Workouts;
 using GymTracker.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -12,7 +13,11 @@ public sealed class ApplicationDbContext(
         IdentityRole<Guid>,
         Guid>(options)
 {
-    protected override void OnModelCreating(ModelBuilder builder)
+    public DbSet<Workout> Workouts =>
+        Set<Workout>();
+
+    protected override void OnModelCreating(
+        ModelBuilder builder)
     {
         base.OnModelCreating(builder);
 
@@ -26,5 +31,8 @@ public sealed class ApplicationDbContext(
                 .HasMaxLength(100)
                 .IsRequired();
         });
+
+        builder.ApplyConfigurationsFromAssembly(
+            typeof(ApplicationDbContext).Assembly);
     }
 }
