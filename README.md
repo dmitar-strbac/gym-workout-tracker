@@ -18,7 +18,7 @@
 
 Gym Workout Tracker is a full-stack web application designed to help users consistently record their workouts and understand how their training habits change over time.
 
-Instead of keeping scattered notes, users can store key workout details in one place, including exercise type, duration, calories burned, difficulty, fatigue, date, time and optional notes. Monthly progress tracking makes it easier to compare weekly activity, identify patterns and maintain a more structured training routine.
+Instead of keeping scattered notes, users can store key workout details in one place, including exercise type, duration, calories burned, difficulty, fatigue, date, time and optional notes. Monthly progress tracking provides weekly statistics for any selected month, making it easier to compare activity levels, identify training patterns and maintain a more structured fitness routine.
 
 ## ✨ Features
 
@@ -82,7 +82,7 @@ GymTracker.Application   GymTracker.Infrastructure
 
 The application follows a layered architecture where business logic remains independent of infrastructure concerns.
 
-Authentication is implemented using ASP.NET Core Identity, while domain entities remain isolated from framework-specific implementations.
+Each layer has a single responsibility and communicates only with adjacent layers, promoting clear separation of concerns, maintainability and testability.
 
 ---
 
@@ -152,7 +152,7 @@ gym-workout-tracker/
 ### Clone the Repository
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/gym-workout-tracker.git
+git clone https://github.com/dmitar-strbac/gym-workout-tracker.git
 cd gym-workout-tracker
 ```
 
@@ -169,6 +169,7 @@ Bash
 
 ```bash
 cp .env.example .env
+docker compose up -d
 ```
 
 ### Run the Backend
@@ -265,7 +266,7 @@ Authentication is implemented using ASP.NET Core Identity, while business entiti
 - [x] Complete Angular foundation
 - [x] Implement authentication
 - [x] Implement workout management
-- [ ] Implement monthly progress tracking
+- [x] Implement monthly progress tracking
 - [x] Add unit and integration tests
 - [ ] Complete responsive UI
 - [ ] Record application demo
@@ -274,9 +275,14 @@ Authentication is implemented using ASP.NET Core Identity, while business entiti
 
 ## 📌 Status
 
-The backend currently includes a complete authentication flow together with workout management.
+The backend implementation is feature-complete and includes:
 
-Monthly progress tracking and the Angular frontend are currently under active development.
+- JWT authentication and authorization
+- Workout management
+- Monthly progress tracking
+- Unit and integration tests
+
+The Angular frontend is currently under active development.
 
 ---
 
