@@ -22,6 +22,61 @@ namespace GymTracker.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GymTracker.Domain.Workouts.Workout", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CaloriesBurned")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Difficulty")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Fatigue")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTimeOffset>("PerformedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "PerformedAt");
+
+                    b.ToTable("Workouts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Workouts_CaloriesBurned", "\"CaloriesBurned\" BETWEEN 0 AND 10000");
+
+                            t.HasCheckConstraint("CK_Workouts_Difficulty", "\"Difficulty\" BETWEEN 1 AND 10");
+
+                            t.HasCheckConstraint("CK_Workouts_DurationMinutes", "\"DurationMinutes\" BETWEEN 1 AND 1440");
+
+                            t.HasCheckConstraint("CK_Workouts_Fatigue", "\"Fatigue\" BETWEEN 1 AND 10");
+
+                            t.HasCheckConstraint("CK_Workouts_Type", "\"Type\" IN (1, 2, 3)");
+                        });
+                });
+
             modelBuilder.Entity("GymTracker.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -225,6 +280,15 @@ namespace GymTracker.Infrastructure.Persistence.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("GymTracker.Domain.Workouts.Workout", b =>
+                {
+                    b.HasOne("GymTracker.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
