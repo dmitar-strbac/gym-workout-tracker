@@ -1,0 +1,132 @@
+<main class="auth-layout">
+  <section
+    class="auth-layout__visual"
+    aria-labelledby="auth-brand-title"
+  >
+    <div class="auth-layout__glow auth-layout__glow--top"></div>
+    <div class="auth-layout__glow auth-layout__glow--bottom"></div>
+
+    <div class="auth-layout__visual-content">
+      <a class="brand" href="/" aria-label="GymTracker home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path
+              d="M9 19v10M15 15v18M33 15v18M39 19v10M15 24h18"
+            />
+          </svg>
+        </span>
+
+        <span class="brand__name">
+          GYM<span>TRACKER</span>
+        </span>
+      </a>
+
+      <div class="auth-hero">
+        <p class="auth-hero__eyebrow">
+          Build consistency
+        </p>
+
+        <h1 id="auth-brand-title">
+          Every workout moves you forward.
+        </h1>
+
+        <p class="auth-hero__description">
+          Record every session, understand your training
+          patterns and turn consistent effort into measurable
+          progress.
+        </p>
+      </div>
+
+      <div class="progress-preview" aria-hidden="true">
+        <div class="progress-preview__header">
+          <div>
+            <span class="progress-preview__label">
+              Weekly activity
+            </span>
+
+            <strong>Training overview</strong>
+          </div>
+
+          <span class="progress-preview__badge">
+            +18%
+          </span>
+        </div>
+
+        <div class="progress-preview__chart">
+          <span style="--bar-height: 38%"></span>
+          <span style="--bar-height: 56%"></span>
+          <span style="--bar-height: 44%"></span>
+          <span style="--bar-height: 78%"></span>
+          <span style="--bar-height: 64%"></span>
+          <span style="--bar-height: 92%"></span>
+          <span style="--bar-height: 72%"></span>
+        </div>
+
+        <div class="progress-preview__metrics">
+          <div>
+            <span>Workouts</span>
+            <strong>5</strong>
+          </div>
+
+          <div>
+            <span>Duration</span>
+            <strong>4h 35m</strong>
+          </div>
+
+          <div>
+            <span>Consistency</span>
+            <strong>86%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-benefits">
+        <div class="auth-benefit">
+          <span class="auth-benefit__icon" aria-hidden="true">
+            01
+          </span>
+
+          <div>
+            <strong>Track every session</strong>
+            <span>Keep your complete workout history organized.</span>
+          </div>
+        </div>
+
+        <div class="auth-benefit">
+          <span class="auth-benefit__icon" aria-hidden="true">
+            02
+          </span>
+
+          <div>
+            <strong>Understand your progress</strong>
+            <span>Compare weekly performance and training effort.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-layout__form-panel">
+    <div class="auth-layout__mobile-brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path
+            d="M9 19v10M15 15v18M33 15v18M39 19v10M15 24h18"
+          />
+        </svg>
+      </span>
+
+      <span class="brand__name">
+        GYM<span>TRACKER</span>
+      </span>
+    </div>
+
+    <div class="auth-layout__form-container">
+      <router-outlet />
+    </div>
+
+    <p class="auth-layout__footer">
+      Train consistently. Progress intentionally.
+    </p>
+  </section>
+</main>
