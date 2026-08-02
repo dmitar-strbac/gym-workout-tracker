@@ -1,12 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/guards/auth.guard';
+import { AppLayoutComponent } from './core/layout/app-layout/app-layout.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'dashboard',
-  },
   {
     path: 'auth',
     loadChildren: () =>
@@ -15,16 +11,36 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'dashboard',
-    title: 'Dashboard | GymTracker',
+    path: '',
+    component: AppLayoutComponent,
     canActivate: [authGuard],
-    loadComponent: () =>
-      import(
-        './features/dashboard/dashboard-placeholder.component'
-      ).then(
-        (component) =>
-          component.DashboardPlaceholderComponent,
-      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'dashboard',
+      },
+      {
+        path: 'dashboard',
+        title: 'Dashboard | GymTracker',
+        loadComponent: () =>
+          import(
+            './features/dashboard/pages/dashboard-page/dashboard-page.component'
+          ).then(
+            (component) =>
+              component.DashboardPageComponent,
+          ),
+      },
+      {
+        path: 'workouts',
+        loadChildren: () =>
+          import(
+            './features/workouts/workout.routes'
+          ).then(
+            (routes) => routes.WORKOUT_ROUTES,
+          ),
+      },
+    ],
   },
   {
     path: '**',

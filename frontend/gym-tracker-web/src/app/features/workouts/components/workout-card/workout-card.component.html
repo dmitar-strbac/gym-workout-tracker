@@ -1,0 +1,109 @@
+<article
+  class="workout-card"
+  [attr.data-type]="workout().type"
+>
+  <div class="workout-card__top">
+    <div class="workout-card__type">
+      <span class="workout-card__icon" aria-hidden="true">
+        @switch (workout().type) {
+          @case ('cardio') {
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 12h4l2-5 4 10 2-5h6"
+              />
+            </svg>
+          }
+
+          @case ('strengthTraining') {
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9v6" />
+              <path d="M8 6v12" />
+              <path d="M16 6v12" />
+              <path d="M20 9v6" />
+              <path d="M8 12h8" />
+            </svg>
+          }
+
+          @case ('flexibility') {
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="2" />
+              <path d="M12 8v5" />
+              <path d="m12 10-5 3" />
+              <path d="m12 10 5 3" />
+              <path d="m12 13-4 6" />
+              <path d="m12 13 4 6" />
+            </svg>
+          }
+        }
+      </span>
+
+      <div>
+        <span>{{ typeLabel }}</span>
+        <time [attr.datetime]="workout().performedAt">
+          {{
+            workout().performedAt
+              | date: 'EEEE, MMM d · HH:mm'
+          }}
+        </time>
+      </div>
+    </div>
+
+    <div class="workout-card__actions">
+      <button
+        type="button"
+        aria-label="Edit workout"
+        title="Edit workout"
+        (click)="editRequested.emit(workout())"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="m5 16-1 4 4-1 10-10-3-3Z" />
+          <path d="m13 8 3 3" />
+        </svg>
+      </button>
+
+      <button
+        class="workout-card__delete"
+        type="button"
+        aria-label="Delete workout"
+        title="Delete workout"
+        (click)="deleteRequested.emit(workout())"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M5 7h14" />
+          <path d="M9 7V4h6v3" />
+          <path d="m7 7 1 13h8l1-13" />
+          <path d="M10 11v5" />
+          <path d="M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="workout-card__metrics">
+    <div>
+      <span>Duration</span>
+      <strong>{{ formattedDuration }}</strong>
+    </div>
+
+    <div>
+      <span>Calories</span>
+      <strong>{{ workout().caloriesBurned }}</strong>
+    </div>
+
+    <div>
+      <span>Difficulty</span>
+      <strong>{{ workout().difficulty }}/10</strong>
+    </div>
+
+    <div>
+      <span>Fatigue</span>
+      <strong>{{ workout().fatigue }}/10</strong>
+    </div>
+  </div>
+
+  @if (workout().notes) {
+    <p class="workout-card__notes">
+      {{ workout().notes }}
+    </p>
+  }
+</article>

@@ -1,0 +1,93 @@
+:host {
+  position: fixed;
+  z-index: 550;
+  inset: 0;
+}
+
+.delete-backdrop {
+  display: grid;
+  min-height: 100%;
+  padding: 24px;
+  place-items: center;
+  background: rgba(3, 6, 9, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.delete-dialog {
+  width: min(100%, 430px);
+  padding: 29px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 23px;
+  color: white;
+  background: #131a20;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.delete-dialog__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin: 0 auto;
+  border-radius: 16px;
+  color: #ff7581;
+  background: rgba(255, 83, 98, 0.1);
+}
+
+.delete-dialog__icon svg {
+  width: 23px;
+}
+
+.delete-dialog__icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.delete-dialog h2 {
+  margin: 20px 0 0;
+  font-size: 1.25rem;
+}
+
+.delete-dialog p {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.delete-dialog__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.delete-dialog__actions button {
+  min-height: 44px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.delete-dialog__cancel {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.65);
+  background: transparent;
+}
+
+.delete-dialog__confirm {
+  border: 0;
+  color: white;
+  background: #d94755;
+}
+
+.delete-dialog__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
