@@ -7,9 +7,10 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-const ANONYMOUS_AUTH_ENDPOINTS = [
+const AUTH_SESSION_ENDPOINTS = [
   '/api/auth/login',
   '/api/auth/register',
+  '/api/auth/me',
 ];
 
 export const authInterceptor: HttpInterceptorFn = (
@@ -35,7 +36,7 @@ export const authInterceptor: HttpInterceptorFn = (
         error instanceof HttpErrorResponse &&
         error.status === 401 &&
         accessToken &&
-        !isAnonymousAuthRequest(request.url)
+        !isAuthSessionRequest(request.url)
       ) {
         authService.clearSession();
 
@@ -51,8 +52,8 @@ export const authInterceptor: HttpInterceptorFn = (
   );
 };
 
-function isAnonymousAuthRequest(url: string): boolean {
-  return ANONYMOUS_AUTH_ENDPOINTS.some(
-    (endpoint) => url.includes(endpoint),
+function isAuthSessionRequest(url: string): boolean {
+  return AUTH_SESSION_ENDPOINTS.some((endpoint) =>
+    url.includes(endpoint),
   );
 }

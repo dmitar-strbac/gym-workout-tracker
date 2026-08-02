@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.filters__group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.filters__label {
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 0.63rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,.03);
+  color: rgba(255,255,255,.58);
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  gap: 8px;
+  transition:
+      background .18s ease,
+      border-color .18s ease,
+      color .18s ease,
+      transform .18s ease;
+}
+
+.filter-option svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+}
+
+.filter-option svg path,
+.filter-option svg circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.filter-option:hover {
+  background: rgba(255,255,255,.055);
+  border-color: rgba(255,255,255,.12);
+  color: white;
+
+  transform: translateY(-1px);
+}
+
+.filter-option--active {
+  background: rgba(185,255,66,.08);
+  border-color: rgba(185,255,66,.22);
+  color: var(--color-accent);
+  box-shadow:
+      inset 0 0 0 1px rgba(185,255,66,.05),
+      0 8px 22px rgba(185,255,66,.08);
+}
+
+.filter-option--active:hover {
+  background: rgba(185, 255, 66, 0.12);
+  border-color: rgba(185, 255, 66, 0.3);
+  color: var(--color-accent);
+  box-shadow:
+    inset 0 0 0 1px rgba(185, 255, 66, 0.05),
+    0 10px 24px rgba(185, 255, 66, 0.12);
+  transform: translateY(-1px);
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  min-width: 160px;
+  min-height: 40px;
+  padding: 0 38px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  outline: none;
+  color: rgba(255, 255, 255, 0.72);
+  background: #131a20;
+  font: inherit;
+  font-size: 0.7rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrapper select:focus {
+  border-color: rgba(185, 255, 66, 0.4);
+}
+
+.select-wrapper svg {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 17px;
+  color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select-wrapper path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (max-width: 720px) {
+  .filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .select-wrapper select {
+    width: 100%;
+  }
+}

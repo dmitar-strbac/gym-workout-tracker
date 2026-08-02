@@ -1,0 +1,22 @@
+<div class="skeleton-grid" aria-label="Loading workouts">
+  @for (item of [1, 2, 3, 4]; track item) {
+    <div class="skeleton-card">
+      <div class="skeleton-card__header">
+        <span class="skeleton skeleton--icon"></span>
+
+        <div>
+          <span class="skeleton skeleton--title"></span>
+          <span class="skeleton skeleton--date"></span>
+        </div>
+      </div>
+
+      <div class="skeleton-card__metrics">
+        @for (metric of [1, 2, 3, 4]; track metric) {
+          <span class="skeleton skeleton--metric"></span>
+        }
+      </div>
+
+      <span class="skeleton skeleton--notes"></span>
+    </div>
+  }
+</div>

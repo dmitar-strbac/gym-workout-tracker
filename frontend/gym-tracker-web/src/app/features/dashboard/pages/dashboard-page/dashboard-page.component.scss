@@ -1,0 +1,232 @@
+.dashboard-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.dashboard-hero > div {
+  max-width: 780px;
+}
+
+.dashboard-hero__eyebrow {
+  margin: 0 0 14px;
+  color: var(--color-accent);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 850;
+  letter-spacing: -0.07em;
+  line-height: 0.96;
+}
+
+.dashboard-hero p:last-child {
+  max-width: 620px;
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.dashboard-hero__action {
+  display: inline-flex;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid rgba(185, 255, 66, 0.16);
+  border-radius: 13px;
+  color: var(--color-accent);
+  background: rgba(185, 255, 66, 0.065);
+  box-shadow: #c6ff62;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.dashboard-hero__action:hover {
+  background: rgba(185, 255, 66, 0.1);
+  transform: translateY(-1px);
+}
+
+.dashboard-hero__action svg {
+  width: 17px;
+}
+
+.dashboard-hero__action path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 48px;
+}
+
+.dashboard-summary article {
+  display: grid;
+  min-height: 160px;
+  align-content: space-between;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.023);
+}
+
+.dashboard-summary span {
+  color: rgba(255, 255, 255, 0.32);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dashboard-summary strong {
+  margin-top: 18px;
+  font-size: 2.2rem;
+  letter-spacing: -0.05em;
+}
+
+.dashboard-summary small {
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 0.62rem;
+}
+
+.recent-section {
+  margin-top: 48px;
+}
+
+.recent-section__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.recent-section h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.recent-section p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.63rem;
+}
+
+.recent-section__header a {
+  color: var(--color-accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recent-list {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.recent-list article {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 76px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.recent-list article:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.recent-list__indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.recent-list__indicator[data-type='cardio'] {
+  background: #ff7567;
+}
+
+.recent-list__indicator[data-type='strengthTraining'] {
+  background: var(--color-accent);
+}
+
+.recent-list__indicator[data-type='flexibility'] {
+  background: #7cb7ff;
+}
+
+.recent-list div {
+  display: grid;
+  gap: 5px;
+}
+
+.recent-list strong {
+  font-size: 0.72rem;
+}
+
+.recent-list time,
+.recent-list > article > span {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.61rem;
+}
+
+.dashboard-empty {
+  padding: 45px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.dashboard-empty h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.dashboard-empty p {
+  margin: 10px auto 0;
+}
+
+.dashboard-empty a {
+  display: inline-flex;
+  margin-top: 18px;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+@media (max-width: 760px) {
+  .dashboard-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-list article {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .recent-list article > span:last-child {
+    display: none;
+  }
+}
