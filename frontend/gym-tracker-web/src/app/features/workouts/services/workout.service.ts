@@ -1,7 +1,4 @@
-import {
-  HttpClient,
-  HttpParams,
-} from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WorkoutQuery } from '../models/workout-query.model';
@@ -31,38 +28,22 @@ export class WorkoutService {
       params = params.set('to', query.to);
     }
 
-    return this.http.get<Workout[]>(
-      WORKOUTS_API_URL,
-      { params },
-    );
+    return this.http.get<Workout[]>(WORKOUTS_API_URL, { params });
   }
 
   getById(workoutId: string): Observable<Workout> {
-    return this.http.get<Workout>(
-      `${WORKOUTS_API_URL}/${workoutId}`,
-    );
+    return this.http.get<Workout>(`${WORKOUTS_API_URL}/${workoutId}`);
   }
 
   create(request: WorkoutRequest): Observable<Workout> {
-    return this.http.post<Workout>(
-      WORKOUTS_API_URL,
-      request,
-    );
+    return this.http.post<Workout>(WORKOUTS_API_URL, request);
   }
 
-  update(
-    workoutId: string,
-    request: WorkoutRequest,
-  ): Observable<Workout> {
-    return this.http.put<Workout>(
-      `${WORKOUTS_API_URL}/${workoutId}`,
-      request,
-    );
+  update(workoutId: string, request: WorkoutRequest): Observable<Workout> {
+    return this.http.put<Workout>(`${WORKOUTS_API_URL}/${workoutId}`, request);
   }
 
   delete(workoutId: string): Observable<void> {
-    return this.http.delete<void>(
-      `${WORKOUTS_API_URL}/${workoutId}`,
-    );
+    return this.http.delete<void>(`${WORKOUTS_API_URL}/${workoutId}`);
   }
 }

@@ -1,8 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ApiProblemDetails } from './api-problem-details.model';
 
-const DEFAULT_ERROR_MESSAGE =
-  'Something went wrong. Please try again.';
+const DEFAULT_ERROR_MESSAGE = 'Something went wrong. Please try again.';
 
 export function getApiErrorMessage(
   error: unknown,
@@ -18,8 +17,7 @@ export function getApiErrorMessage(
 
   const problemDetails = getProblemDetails(error);
 
-  const validationMessage =
-    getFirstValidationMessage(problemDetails?.errors);
+  const validationMessage = getFirstValidationMessage(problemDetails?.errors);
 
   if (validationMessage) {
     return validationMessage;
@@ -36,31 +34,21 @@ export function getApiErrorMessage(
   return fallbackMessage;
 }
 
-function getProblemDetails(
-  error: HttpErrorResponse,
-): ApiProblemDetails | null {
-  if (
-    typeof error.error !== 'object' ||
-    error.error === null ||
-    Array.isArray(error.error)
-  ) {
+function getProblemDetails(error: HttpErrorResponse): ApiProblemDetails | null {
+  if (typeof error.error !== 'object' || error.error === null || Array.isArray(error.error)) {
     return null;
   }
 
   return error.error as ApiProblemDetails;
 }
 
-function getFirstValidationMessage(
-  errors: Record<string, string[]> | undefined,
-): string | null {
+function getFirstValidationMessage(errors: Record<string, string[]> | undefined): string | null {
   if (!errors) {
     return null;
   }
 
   for (const messages of Object.values(errors)) {
-    const firstMessage = messages.find(
-      (message) => message.trim().length > 0,
-    );
+    const firstMessage = messages.find((message) => message.trim().length > 0);
 
     if (firstMessage) {
       return firstMessage;

@@ -12,17 +12,13 @@ export const AUTH_ROUTES: Routes = [
         path: 'login',
         title: 'Sign In | GymTracker',
         loadComponent: () =>
-          import('./login/login.component').then(
-            (component) => component.LoginComponent,
-          ),
+          import('./login/login.component').then((component) => component.LoginComponent),
       },
       {
         path: 'register',
         title: 'Create Account | GymTracker',
         loadComponent: () =>
-          import('./register/register.component').then(
-            (component) => component.RegisterComponent,
-          ),
+          import('./register/register.component').then((component) => component.RegisterComponent),
       },
       {
         path: '',

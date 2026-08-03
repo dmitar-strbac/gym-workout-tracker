@@ -17,16 +17,8 @@
   overflow: hidden;
   color: var(--color-white);
   background:
-    linear-gradient(
-      145deg,
-      rgba(11, 16, 22, 0.94),
-      rgba(15, 23, 31, 0.98)
-    ),
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(186, 255, 67, 0.2),
-      transparent 32%
-    );
+    linear-gradient(145deg, rgba(11, 16, 22, 0.94), rgba(15, 23, 31, 0.98)),
+    radial-gradient(circle at 20% 20%, rgba(186, 255, 67, 0.2), transparent 32%);
 }
 
 .auth-layout__visual::before {
@@ -36,22 +28,10 @@
   pointer-events: none;
   opacity: 0.13;
   background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    );
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image:
-    linear-gradient(
-      to bottom,
-      black,
-      transparent 90%
-    );
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 
 .auth-layout__visual-content {
@@ -91,12 +71,22 @@
 }
 
 @keyframes float-a {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-20px, 24px); }
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-20px, 24px);
+  }
 }
 @keyframes float-b {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(24px, -18px); }
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -18px);
+  }
 }
 
 .brand {
@@ -239,12 +229,7 @@
   height: var(--bar-height);
   min-height: 12px;
   border-radius: 7px 7px 3px 3px;
-  background:
-    linear-gradient(
-      to top,
-      rgba(185, 255, 66, 0.34),
-      var(--color-accent)
-    );
+  background: linear-gradient(to top, rgba(185, 255, 66, 0.34), var(--color-accent));
 }
 
 .progress-preview__metrics {
@@ -319,11 +304,7 @@
   min-width: 0;
   flex-direction: column;
   background:
-    radial-gradient(
-      circle at 80% 10%,
-      rgba(185, 255, 66, 0.08),
-      transparent 26%
-    ),
+    radial-gradient(circle at 80% 10%, rgba(185, 255, 66, 0.08), transparent 26%),
     var(--color-surface);
 }
 

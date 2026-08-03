@@ -1,22 +1,12 @@
-import {
-  HttpErrorResponse,
-  HttpInterceptorFn,
-} from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-const AUTH_SESSION_ENDPOINTS = [
-  '/api/auth/login',
-  '/api/auth/register',
-  '/api/auth/me',
-];
+const AUTH_SESSION_ENDPOINTS = ['/api/auth/login', '/api/auth/register', '/api/auth/me'];
 
-export const authInterceptor: HttpInterceptorFn = (
-  request,
-  next,
-) => {
+export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
@@ -53,7 +43,5 @@ export const authInterceptor: HttpInterceptorFn = (
 };
 
 function isAuthSessionRequest(url: string): boolean {
-  return AUTH_SESSION_ENDPOINTS.some((endpoint) =>
-    url.includes(endpoint),
-  );
+  return AUTH_SESSION_ENDPOINTS.some((endpoint) => url.includes(endpoint));
 }

@@ -6,9 +6,7 @@
       <button
         class="filter-option"
         type="button"
-        [class.filter-option--active]="
-          selectedType() === null
-        "
+        [class.filter-option--active]="selectedType() === null"
         (click)="typeChanged.emit(null)"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -24,17 +22,13 @@
         <button
           class="filter-option"
           type="button"
-          [class.filter-option--active]="
-            selectedType() === type
-          "
+          [class.filter-option--active]="selectedType() === type"
           (click)="typeChanged.emit(type)"
         >
           @switch (type) {
             @case ('cardio') {
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 12h4l2-5 4 10 2-5h6"
-                />
+                <path d="M3 12h4l2-5 4 10 2-5h6" />
               </svg>
             }
 
@@ -67,38 +61,21 @@
   </div>
 
   <div class="filters__group">
-    <label
-      class="filters__label"
-      for="workout-period"
-    >
-      Period
-    </label>
+    <label class="filters__label" for="workout-period"> Period </label>
 
     <div class="select-wrapper">
       <select
         id="workout-period"
         [value]="selectedPeriod()"
-        (change)="
-          periodChanged.emit(
-            $any($event.target).value
-          )
-        "
+        (change)="periodChanged.emit($any($event.target).value)"
       >
-        <option value="all">
-          All time
-        </option>
+        <option value="all">All time</option>
 
-        <option value="last7Days">
-          Last 7 days
-        </option>
+        <option value="last7Days">Last 7 days</option>
 
-        <option value="last30Days">
-          Last 30 days
-        </option>
+        <option value="last30Days">Last 30 days</option>
 
-        <option value="thisMonth">
-          This month
-        </option>
+        <option value="thisMonth">This month</option>
       </select>
 
       <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,17 +1,8 @@
-<div
-  class="toast-container"
-  aria-live="polite"
-  aria-relevant="additions"
->
-  @for (
-    toast of toastService.toasts();
-    track toast.id
-  ) {
+<div class="toast-container" aria-live="polite" aria-relevant="additions">
+  @for (toast of toastService.toasts(); track toast.id) {
     <article
       class="toast"
-      [class.toast--success]="
-        toast.type === 'success'
-      "
+      [class.toast--success]="toast.type === 'success'"
       [class.toast--error]="toast.type === 'error'"
     >
       <span class="toast__icon" aria-hidden="true">

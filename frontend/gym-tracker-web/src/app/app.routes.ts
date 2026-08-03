@@ -5,10 +5,7 @@ import { AppLayoutComponent } from './core/layout/app-layout/app-layout.componen
 export const routes: Routes = [
   {
     path: 'auth',
-    loadChildren: () =>
-      import('./features/auth/auth.routes').then(
-        (routes) => routes.AUTH_ROUTES,
-      ),
+    loadChildren: () => import('./features/auth/auth.routes').then((routes) => routes.AUTH_ROUTES),
   },
   {
     path: '',
@@ -24,21 +21,19 @@ export const routes: Routes = [
         path: 'dashboard',
         title: 'Dashboard | GymTracker',
         loadComponent: () =>
-          import(
-            './features/dashboard/pages/dashboard-page/dashboard-page.component'
-          ).then(
-            (component) =>
-              component.DashboardPageComponent,
+          import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(
+            (component) => component.DashboardPageComponent,
           ),
       },
       {
         path: 'workouts',
         loadChildren: () =>
-          import(
-            './features/workouts/workout.routes'
-          ).then(
-            (routes) => routes.WORKOUT_ROUTES,
-          ),
+          import('./features/workouts/workout.routes').then((routes) => routes.WORKOUT_ROUTES),
+      },
+      {
+        path: 'progress',
+        loadChildren: () =>
+          import('./features/progress/progress.routes').then((routes) => routes.PROGRESS_ROUTES),
       },
     ],
   },

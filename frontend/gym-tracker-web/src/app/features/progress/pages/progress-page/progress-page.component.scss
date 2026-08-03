@@ -1,0 +1,237 @@
+:host {
+  display: block;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.page-header > div {
+  max-width: 720px;
+}
+
+.page-header__eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 850;
+  letter-spacing: -0.07em;
+  line-height: 0.96;
+}
+
+.page-header__description {
+  max-width: 630px;
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.43);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.progress-content {
+  display: grid;
+  gap: 28px;
+  margin-top: 46px;
+}
+
+.progress-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.progress-intro > div {
+  display: grid;
+  gap: 6px;
+}
+
+.progress-intro span {
+  color: var(--color-accent);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress-intro h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.progress-intro p {
+  max-width: 420px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.32);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.empty-month {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px;
+  border: 1px dashed rgba(185, 255, 66, 0.15);
+  border-radius: 17px;
+  background: rgba(185, 255, 66, 0.035);
+}
+
+.empty-month__icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--color-accent);
+  background: rgba(185, 255, 66, 0.075);
+}
+
+.empty-month__icon svg {
+  width: 21px;
+}
+
+.empty-month__icon path,
+.state-card path,
+.state-card circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.empty-month h2 {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.empty-month p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 0.63rem;
+  line-height: 1.5;
+}
+
+.weekly-section {
+  margin-top: 10px;
+}
+
+.weekly-section__header {
+  margin-bottom: 16px;
+}
+
+.weekly-section__header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.weekly-section__header p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.63rem;
+}
+
+.weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.state-card {
+  display: grid;
+  min-height: 380px;
+  place-items: center;
+  align-content: center;
+  margin-top: 46px;
+  padding: 40px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.018);
+  text-align: center;
+}
+
+.state-card__icon {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  border-radius: 17px;
+  color: #ff7a85;
+  background: rgba(255, 83, 98, 0.08);
+}
+
+.state-card__icon svg {
+  width: 25px;
+}
+
+.state-card h2 {
+  margin: 19px 0 0;
+  font-size: 1rem;
+}
+
+.state-card p {
+  max-width: 390px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.state-card button {
+  min-height: 42px;
+  margin-top: 19px;
+  padding: 0 16px;
+  border: 1px solid rgba(185, 255, 66, 0.2);
+  border-radius: 11px;
+  color: var(--color-accent);
+  background: rgba(185, 255, 66, 0.07);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+@media (max-width: 1050px) {
+  .weekly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  app-month-selector {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .progress-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .progress-intro p {
+    text-align: left;
+  }
+
+  .weekly-grid {
+    grid-template-columns: 1fr;
+  }
+}

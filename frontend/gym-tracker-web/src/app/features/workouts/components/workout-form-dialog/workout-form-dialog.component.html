@@ -1,8 +1,4 @@
-<div
-  class="dialog-backdrop"
-  role="presentation"
-  (mousedown)="close()"
->
+<div class="dialog-backdrop" role="presentation" (mousedown)="close()">
   <section
     class="dialog"
     role="dialog"
@@ -17,20 +13,11 @@
         </p>
 
         <h2 id="workout-dialog-title">
-          {{
-            editing()
-              ? 'Edit workout'
-              : 'Record a workout'
-          }}
+          {{ editing() ? 'Edit workout' : 'Record a workout' }}
         </h2>
       </div>
 
-      <button
-        type="button"
-        aria-label="Close dialog"
-        [disabled]="submitting()"
-        (click)="close()"
-      >
+      <button type="button" aria-label="Close dialog" [disabled]="submitting()" (click)="close()">
         <svg viewBox="0 0 24 24">
           <path d="m7 7 10 10" />
           <path d="m17 7-10 10" />
@@ -38,12 +25,7 @@
       </button>
     </header>
 
-    <form
-      class="workout-form"
-      [formGroup]="form"
-      (ngSubmit)="submit()"
-      novalidate
-    >
+    <form class="workout-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <fieldset class="type-selector">
         <legend>Workout type</legend>
 
@@ -51,16 +33,10 @@
           @for (type of workoutTypes; track type) {
             <label
               class="type-option"
-              [class.type-option--selected]="
-                form.controls.type.value === type
-              "
+              [class.type-option--selected]="form.controls.type.value === type"
               [attr.data-type]="type"
             >
-              <input
-                type="radio"
-                formControlName="type"
-                [value]="type"
-              />
+              <input type="radio" formControlName="type" [value]="type" />
 
               <span class="type-option__indicator"></span>
               <strong>{{ getTypeLabel(type) }}</strong>
@@ -71,9 +47,7 @@
 
       <div class="form-grid">
         <div class="form-field">
-          <label for="workout-duration">
-            Duration in minutes
-          </label>
+          <label for="workout-duration"> Duration in minutes </label>
 
           <input
             id="workout-duration"
@@ -84,19 +58,14 @@
           />
 
           <p class="form-field__error">
-            @if (
-              form.controls.durationMinutes.touched &&
-              form.controls.durationMinutes.invalid
-            ) {
+            @if (form.controls.durationMinutes.touched && form.controls.durationMinutes.invalid) {
               Duration must be between 1 and 1440 minutes.
             }
           </p>
         </div>
 
         <div class="form-field">
-          <label for="workout-calories">
-            Calories burned
-          </label>
+          <label for="workout-calories"> Calories burned </label>
 
           <input
             id="workout-calories"
@@ -107,10 +76,7 @@
           />
 
           <p class="form-field__error">
-            @if (
-              form.controls.caloriesBurned.touched &&
-              form.controls.caloriesBurned.invalid
-            ) {
+            @if (form.controls.caloriesBurned.touched && form.controls.caloriesBurned.invalid) {
               Calories must be between 0 and 10000.
             }
           </p>
@@ -118,25 +84,17 @@
       </div>
 
       <div class="form-field">
-        <label for="workout-date">
-          Date and time
-        </label>
+        <label for="workout-date"> Date and time </label>
 
-        <input
-          id="workout-date"
-          type="datetime-local"
-          formControlName="performedAt"
-        />
+        <input id="workout-date" type="datetime-local" formControlName="performedAt" />
 
         <p class="form-field__error">
           @if (
-            form.controls.performedAt.touched &&
-            form.controls.performedAt.hasError('required')
+            form.controls.performedAt.touched && form.controls.performedAt.hasError('required')
           ) {
             Workout date and time are required.
           } @else if (
-            form.controls.performedAt.touched &&
-            form.controls.performedAt.hasError('futureDate')
+            form.controls.performedAt.touched && form.controls.performedAt.hasError('futureDate')
           ) {
             Workout date and time cannot be in the future.
           }
@@ -146,26 +104,13 @@
       <fieldset class="rating-field">
         <legend>
           <span>Difficulty</span>
-          <strong>
-            {{ form.controls.difficulty.value }}/10
-          </strong>
+          <strong> {{ form.controls.difficulty.value }}/10 </strong>
         </legend>
 
         <div class="rating-options">
-          @for (
-            value of difficultyValues;
-            track value
-          ) {
-            <label
-              [class.rating-option--selected]="
-                form.controls.difficulty.value === value
-              "
-            >
-              <input
-                type="radio"
-                formControlName="difficulty"
-                [value]="value"
-              />
+          @for (value of difficultyValues; track value) {
+            <label [class.rating-option--selected]="form.controls.difficulty.value === value">
+              <input type="radio" formControlName="difficulty" [value]="value" />
               <span>{{ value }}</span>
             </label>
           }
@@ -175,26 +120,13 @@
       <fieldset class="rating-field">
         <legend>
           <span>Fatigue after workout</span>
-          <strong>
-            {{ form.controls.fatigue.value }}/10
-          </strong>
+          <strong> {{ form.controls.fatigue.value }}/10 </strong>
         </legend>
 
         <div class="rating-options">
-          @for (
-            value of fatigueValues;
-            track value
-          ) {
-            <label
-              [class.rating-option--selected]="
-                form.controls.fatigue.value === value
-              "
-            >
-              <input
-                type="radio"
-                formControlName="fatigue"
-                [value]="value"
-              />
+          @for (value of fatigueValues; track value) {
+            <label [class.rating-option--selected]="form.controls.fatigue.value === value">
+              <input type="radio" formControlName="fatigue" [value]="value" />
               <span>{{ value }}</span>
             </label>
           }
@@ -221,10 +153,7 @@
         ></textarea>
 
         <p class="form-field__error">
-          @if (
-            form.controls.notes.touched &&
-            form.controls.notes.hasError('maxlength')
-          ) {
+          @if (form.controls.notes.touched && form.controls.notes.hasError('maxlength')) {
             Notes cannot exceed 1000 characters.
           }
         </p>
@@ -246,20 +175,12 @@
           Cancel
         </button>
 
-        <button
-          class="button button--primary"
-          type="submit"
-          [disabled]="submitting()"
-        >
+        <button class="button button--primary" type="submit" [disabled]="submitting()">
           @if (submitting()) {
             <span class="button__spinner"></span>
             Saving...
           } @else {
-            {{
-              editing()
-                ? 'Save changes'
-                : 'Create workout'
-            }}
+            {{ editing() ? 'Save changes' : 'Create workout' }}
           }
         </button>
       </footer>

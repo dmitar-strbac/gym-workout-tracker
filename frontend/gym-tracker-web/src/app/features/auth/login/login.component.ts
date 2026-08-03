@@ -1,20 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  ActivatedRoute,
-  Router,
-  RouterLink,
-} from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { getApiErrorMessage } from '../../../core/http/api-error.util';
@@ -28,10 +14,7 @@ interface LoginForm {
 
 @Component({
   selector: 'app-login',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,26 +28,18 @@ export class LoginComponent {
   readonly serverError = signal<string | null>(null);
   readonly passwordVisible = signal(false);
 
-  readonly sessionExpired =
-    this.route.snapshot.queryParamMap.get(
-      'sessionExpired',
-    ) === 'true';
+  readonly sessionExpired = this.route.snapshot.queryParamMap.get('sessionExpired') === 'true';
+
+  readonly registrationSuccessful = this.route.snapshot.queryParamMap.get('registered') === 'true';
 
   readonly form = new FormGroup<LoginForm>({
     email: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.email,
-        Validators.maxLength(256),
-      ],
+      validators: [Validators.required, Validators.email, Validators.maxLength(256)],
     }),
     password: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.maxLength(100),
-      ],
+      validators: [Validators.required, Validators.maxLength(100)],
     }),
     rememberMe: new FormControl(true, {
       nonNullable: true,
@@ -80,9 +55,7 @@ export class LoginComponent {
   }
 
   togglePasswordVisibility(): void {
-    this.passwordVisible.update(
-      (isVisible) => !isVisible,
-    );
+    this.passwordVisible.update((isVisible) => !isVisible);
   }
 
   submit(): void {
@@ -104,13 +77,10 @@ export class LoginComponent {
 
     this.authService
       .login(request)
-      .pipe(
-        finalize(() => this.isSubmitting.set(false)),
-      )
+      .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: () => {
-          const returnUrl =
-            this.getSafeReturnUrl();
+          const returnUrl = this.getSafeReturnUrl();
 
           void this.router.navigateByUrl(returnUrl);
         },
@@ -126,16 +96,9 @@ export class LoginComponent {
   }
 
   private getSafeReturnUrl(): string {
-    const returnUrl =
-      this.route.snapshot.queryParamMap.get(
-        'returnUrl',
-      );
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
-    if (
-      !returnUrl ||
-      !returnUrl.startsWith('/') ||
-      returnUrl.startsWith('//')
-    ) {
+    if (!returnUrl || !returnUrl.startsWith('/') || returnUrl.startsWith('//')) {
       return '/dashboard';
     }
 

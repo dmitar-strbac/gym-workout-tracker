@@ -1,14 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { WorkoutPeriod } from '../../models/workout-query.model';
-import {
-  WORKOUT_TYPES,
-  WorkoutType,
-} from '../../models/workout-type.model';
+import { WORKOUT_TYPES, WorkoutType } from '../../models/workout-type.model';
 import { getWorkoutTypeLabel } from '../../utils/workout-type.util';
 
 @Component({
@@ -18,17 +10,13 @@ import { getWorkoutTypeLabel } from '../../utils/workout-type.util';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkoutFiltersComponent {
-  readonly selectedType =
-    input<WorkoutType | null>(null);
+  readonly selectedType = input<WorkoutType | null>(null);
 
-  readonly selectedPeriod =
-    input<WorkoutPeriod>('all');
+  readonly selectedPeriod = input<WorkoutPeriod>('all');
 
-  readonly typeChanged =
-    output<WorkoutType | null>();
+  readonly typeChanged = output<WorkoutType | null>();
 
-  readonly periodChanged =
-    output<WorkoutPeriod>();
+  readonly periodChanged = output<WorkoutPeriod>();
 
   readonly workoutTypes = WORKOUT_TYPES;
 

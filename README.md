@@ -1,7 +1,7 @@
 # 🏋️ Gym Workout Tracker
 
 <p align="center">
-  Full-stack application for recording workouts and tracking fitness progress over time.
+  A modern full-stack fitness tracking application built with ASP.NET Core, Angular and PostgreSQL for recording workouts, tracking monthly progress and visualizing training consistency.
 </p>
 
 <p align="center">
@@ -12,13 +12,33 @@
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
 </p>
 
+<p align="center">
+  <img src="docs/images/demo.gif" width="900" alt="Application Demo" />
+</p>
+
 ---
 
 ## 📖 About
 
 Gym Workout Tracker is a full-stack web application designed to help users consistently record their workouts and understand how their training habits change over time.
 
-Instead of keeping scattered notes, users can store key workout details in one place, including exercise type, duration, calories burned, difficulty, fatigue, date, time and optional notes. Monthly progress tracking provides weekly statistics for any selected month, making it easier to compare activity levels, identify training patterns and maintain a more structured fitness routine.
+Users can record workouts including exercise type, duration, calories burned, difficulty, fatigue, date, time and optional notes. Monthly progress tracking provides weekly statistics for any selected month, helping users analyze training consistency over time.
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="docs/images/login.png" width="48%" alt="Login" />
+  <img src="docs/images/dashboard.png" width="48%" alt="Dashboard" />
+</p>
+
+<p align="center">
+  <img src="docs/images/workouts.png" width="48%" alt="Workouts" />
+  <img src="docs/images/progress.png" width="48%" alt="Progress" />
+</p>
+
+---
 
 ## ✨ Features
 
@@ -41,7 +61,7 @@ Users can create, view, update and delete workouts containing:
 - date and time;
 - optional notes.
 
-Supported categories initially include:
+Supported workout categories include:
 
 - Cardio
 - Strength Training
@@ -140,6 +160,38 @@ gym-workout-tracker/
 
 ---
 
+## 🌐 API Overview
+
+The backend exposes a RESTful API for authentication, workout management and monthly progress tracking.
+
+Endpoints marked as protected require a valid JWT access token.
+
+### Authentication
+
+| Method | Endpoint             | Description                           | Authorization |
+| ------ | -------------------- | ------------------------------------- | ------------- |
+| `POST` | `/api/auth/register` | Register a new user                   | Public        |
+| `POST` | `/api/auth/login`    | Authenticate a user and receive JWT   | Public        |
+| `GET`  | `/api/auth/me`       | Retrieve the currently signed-in user | Required      |
+
+### Workouts
+
+| Method   | Endpoint                    | Description                                        | Authorization |
+| -------- | --------------------------- | -------------------------------------------------- | ------------- |
+| `POST`   | `/api/workouts`             | Create a new workout                               | Required      |
+| `GET`    | `/api/workouts`             | Retrieve the user's workouts with optional filters | Required      |
+| `GET`    | `/api/workouts/{workoutId}` | Retrieve a specific workout                        | Required      |
+| `PUT`    | `/api/workouts/{workoutId}` | Update an existing workout                         | Required      |
+| `DELETE` | `/api/workouts/{workoutId}` | Delete an existing workout                         | Required      |
+
+### Progress
+
+| Method | Endpoint                | Description                                             | Authorization |
+| ------ | ----------------------- | ------------------------------------------------------- | ------------- |
+| `GET`  | `/api/progress/monthly` | Retrieve weekly workout statistics for a selected month | Required      |
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -163,6 +215,7 @@ PowerShell
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d
+dotnet ef database update
 ```
 
 Bash
@@ -170,6 +223,7 @@ Bash
 ```bash
 cp .env.example .env
 docker compose up -d
+dotnet ef database update
 ```
 
 ### Run the Backend
@@ -258,37 +312,25 @@ Authentication is implemented using ASP.NET Core Identity, while business entiti
 
 ---
 
-## 🗺️ Roadmap
+## ⭐ Project Highlights
 
-- [x] Initialize repository
-- [x] Create backend solution structure
-- [x] Add Docker Compose and PostgreSQL
-- [x] Complete Angular foundation
-- [x] Implement authentication
-- [x] Implement workout management
-- [x] Implement monthly progress tracking
-- [x] Add unit and integration tests
-- [ ] Complete responsive UI
-- [ ] Record application demo
-
----
-
-## 📌 Status
-
-The backend implementation is feature-complete and includes:
-
-- JWT authentication and authorization
-- Workout management
-- Monthly progress tracking
-- Unit and integration tests
-
-The Angular frontend is currently under active development.
+- Clean Architecture
+- Modular Monolith
+- Feature-based Angular architecture
+- Standalone Components
+- RESTful API
+- ASP.NET Core Identity
+- Angular Signals
+- JWT Authentication
+- Responsive UI
+- Dockerized PostgreSQL
+- Unit & Integration Testing
 
 ---
 
 ## 👤 Author
 
-**Dmitar Štrbac**
+**[Dmitar Štrbac](https://github.com/dmitar-strbac)**
 
 Faculty of Technical Sciences, University of Novi Sad
 

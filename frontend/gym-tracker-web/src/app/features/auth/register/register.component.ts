@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -29,10 +24,7 @@ interface RegisterForm {
 
 @Component({
   selector: 'app-register',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,25 +42,15 @@ export class RegisterComponent {
     {
       firstName: new FormControl('', {
         nonNullable: true,
-        validators: [
-          Validators.required,
-          Validators.maxLength(100),
-        ],
+        validators: [Validators.required, Validators.maxLength(100)],
       }),
       lastName: new FormControl('', {
         nonNullable: true,
-        validators: [
-          Validators.required,
-          Validators.maxLength(100),
-        ],
+        validators: [Validators.required, Validators.maxLength(100)],
       }),
       email: new FormControl('', {
         nonNullable: true,
-        validators: [
-          Validators.required,
-          Validators.email,
-          Validators.maxLength(256),
-        ],
+        validators: [Validators.required, Validators.email, Validators.maxLength(256)],
       }),
       password: new FormControl('', {
         nonNullable: true,
@@ -76,13 +58,12 @@ export class RegisterComponent {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(100),
+          Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
         ],
       }),
       confirmPassword: new FormControl('', {
         nonNullable: true,
-        validators: [
-          Validators.required,
-        ],
+        validators: [Validators.required],
       }),
     },
     {
@@ -110,16 +91,32 @@ export class RegisterComponent {
     return this.form.controls.confirmPassword;
   }
 
+  get passwordValue(): string {
+    return this.passwordControl.value;
+  }
+
+  get hasMinimumLength(): boolean {
+    return this.passwordValue.length >= 8;
+  }
+
+  get hasLowercaseLetter(): boolean {
+    return /[a-z]/.test(this.passwordValue);
+  }
+
+  get hasUppercaseLetter(): boolean {
+    return /[A-Z]/.test(this.passwordValue);
+  }
+
+  get hasNumber(): boolean {
+    return /\d/.test(this.passwordValue);
+  }
+
   togglePasswordVisibility(): void {
-    this.passwordVisible.update(
-      (isVisible) => !isVisible,
-    );
+    this.passwordVisible.update((isVisible) => !isVisible);
   }
 
   toggleConfirmPasswordVisibility(): void {
-    this.confirmPasswordVisible.update(
-      (isVisible) => !isVisible,
-    );
+    this.confirmPasswordVisible.update((isVisible) => !isVisible);
   }
 
   submit(): void {
@@ -143,12 +140,14 @@ export class RegisterComponent {
 
     this.authService
       .register(request)
-      .pipe(
-        finalize(() => this.isSubmitting.set(false)),
-      )
+      .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: () => {
-          void this.router.navigate(['/dashboard']);
+          void this.router.navigate(['/auth/login'], {
+            queryParams: {
+              registered: true,
+            },
+          });
         },
         error: (error: unknown) => {
           this.serverError.set(
@@ -163,25 +162,15 @@ export class RegisterComponent {
 }
 
 function passwordsMatchValidator(): ValidatorFn {
-  return (
-    control: AbstractControl,
-  ): ValidationErrors | null => {
-    const password =
-      control.get('password')?.value;
+  return (control: AbstractControl): ValidationErrors | null => {
+    const password = control.get('password')?.value;
 
-    const confirmPassword =
-      control.get('confirmPassword')?.value;
+    const confirmPassword = control.get('confirmPassword')?.value;
 
-    if (
-      typeof password !== 'string' ||
-      typeof confirmPassword !== 'string' ||
-      !confirmPassword
-    ) {
+    if (typeof password !== 'string' || typeof confirmPassword !== 'string' || !confirmPassword) {
       return null;
     }
 
-    return password === confirmPassword
-      ? null
-      : { passwordsMismatch: true };
+    return password === confirmPassword ? null : { passwordsMismatch: true };
   };
 }

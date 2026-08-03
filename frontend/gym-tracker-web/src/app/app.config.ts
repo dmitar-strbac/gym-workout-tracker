@@ -1,17 +1,11 @@
-import {
-  provideHttpClient,
-  withInterceptors,
-} from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import {
-  provideRouter,
-  withInMemoryScrolling,
-} from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/auth/interceptors/auth.interceptor';
@@ -28,18 +22,12 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
 
-    provideHttpClient(
-      withInterceptors([
-        authInterceptor,
-      ]),
-    ),
+    provideHttpClient(withInterceptors([authInterceptor])),
 
     provideAppInitializer(() => {
       const authService = inject(AuthService);
 
-      return firstValueFrom(
-        authService.restoreSession(),
-      );
+      return firstValueFrom(authService.restoreSession());
     }),
   ],
 };

@@ -1,16 +1,11 @@
-<article
-  class="workout-card"
-  [attr.data-type]="workout().type"
->
+<article class="workout-card" [attr.data-type]="workout().type">
   <div class="workout-card__top">
     <div class="workout-card__type">
       <span class="workout-card__icon" aria-hidden="true">
         @switch (workout().type) {
           @case ('cardio') {
             <svg viewBox="0 0 24 24">
-              <path
-                d="M3 12h4l2-5 4 10 2-5h6"
-              />
+              <path d="M3 12h4l2-5 4 10 2-5h6" />
             </svg>
           }
 
@@ -40,10 +35,7 @@
       <div>
         <span>{{ typeLabel }}</span>
         <time [attr.datetime]="workout().performedAt">
-          {{
-            workout().performedAt
-              | date: 'EEEE, MMM d · HH:mm'
-          }}
+          {{ workout().performedAt | date: 'EEEE, MMM d · HH:mm' }}
         </time>
       </div>
     </div>

@@ -1,7 +1,4 @@
-import {
-  Injectable,
-  signal,
-} from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 export type ToastType = 'success' | 'error';
 
@@ -16,8 +13,7 @@ export interface ToastMessage {
   providedIn: 'root',
 })
 export class ToastService {
-  private readonly toastState =
-    signal<ToastMessage[]>([]);
+  private readonly toastState = signal<ToastMessage[]>([]);
 
   private nextId = 1;
 
@@ -32,16 +28,10 @@ export class ToastService {
   }
 
   dismiss(id: number): void {
-    this.toastState.update((toasts) =>
-      toasts.filter((toast) => toast.id !== id),
-    );
+    this.toastState.update((toasts) => toasts.filter((toast) => toast.id !== id));
   }
 
-  private show(
-    type: ToastType,
-    title: string,
-    message: string,
-  ): void {
+  private show(type: ToastType, title: string, message: string): void {
     const toast: ToastMessage = {
       id: this.nextId,
       type,
@@ -51,10 +41,7 @@ export class ToastService {
 
     this.nextId += 1;
 
-    this.toastState.update((toasts) => [
-      ...toasts,
-      toast,
-    ]);
+    this.toastState.update((toasts) => [...toasts, toast]);
 
     window.setTimeout(() => {
       this.dismiss(toast.id);

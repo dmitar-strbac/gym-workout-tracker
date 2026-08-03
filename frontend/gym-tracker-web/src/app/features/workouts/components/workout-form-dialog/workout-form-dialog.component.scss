@@ -148,11 +148,7 @@ fieldset legend,
 
 .type-option--selected {
   border-color: currentColor;
-  background: color-mix(
-    in srgb,
-    currentColor 8%,
-    transparent
-  );
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
 .form-grid {
