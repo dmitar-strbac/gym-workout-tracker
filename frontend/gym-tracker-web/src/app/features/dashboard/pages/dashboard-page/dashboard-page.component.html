@@ -1,18 +1,13 @@
 <header class="dashboard-hero">
   <div>
-    <p class="dashboard-hero__eyebrow">
-      Training overview
-    </p>
+    <p class="dashboard-hero__eyebrow">Training overview</p>
 
     <h1>
       Welcome back,
       {{ authService.currentUser()?.firstName }}.
     </h1>
 
-    <p>
-      Keep building momentum. Every recorded session makes
-      your progress easier to understand.
-    </p>
+    <p>Keep building momentum. Every recorded session makes your progress easier to understand.</p>
   </div>
 
   <a class="dashboard-hero__action" routerLink="/workouts">
@@ -60,41 +55,25 @@
   } @else if (recentWorkouts().length === 0) {
     <div class="dashboard-empty">
       <h3>Your workout history starts here.</h3>
-      <p>
-        Record your first session and begin tracking your
-        consistency.
-      </p>
+      <p>Record your first session and begin tracking your consistency.</p>
       <a routerLink="/workouts">Record workout</a>
     </div>
   } @else {
     <div class="recent-list">
-      @for (
-        workout of recentWorkouts();
-        track workout.id
-      ) {
+      @for (workout of recentWorkouts(); track workout.id) {
         <article>
-          <span
-            class="recent-list__indicator"
-            [attr.data-type]="workout.type"
-          ></span>
+          <span class="recent-list__indicator" [attr.data-type]="workout.type"></span>
 
           <div>
             <strong>{{ getTypeLabel(workout) }}</strong>
             <time>
-              {{
-                workout.performedAt
-                  | date: 'MMM d, yyyy · HH:mm'
-              }}
+              {{ workout.performedAt | date: 'MMM d, yyyy · HH:mm' }}
             </time>
           </div>
 
-          <span>
-            {{ workout.durationMinutes }} min
-          </span>
+          <span> {{ workout.durationMinutes }} min </span>
 
-          <span>
-            {{ workout.caloriesBurned }} kcal
-          </span>
+          <span> {{ workout.caloriesBurned }} kcal </span>
         </article>
       }
     </div>

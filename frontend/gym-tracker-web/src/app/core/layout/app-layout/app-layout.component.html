@@ -1,25 +1,14 @@
 <div class="app-shell">
-  <aside
-    class="sidebar"
-    [class.sidebar--open]="mobileNavigationOpen()"
-  >
+  <aside class="sidebar" [class.sidebar--open]="mobileNavigationOpen()">
     <div class="sidebar__header">
-      <a
-        class="brand"
-        routerLink="/dashboard"
-        (click)="closeMobileNavigation()"
-      >
+      <a class="brand" routerLink="/dashboard" (click)="closeMobileNavigation()">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 48 48">
-            <path
-              d="M9 19v10M15 15v18M33 15v18M39 19v10M15 24h18"
-            />
+            <path d="M9 19v10M15 15v18M33 15v18M39 19v10M15 24h18" />
           </svg>
         </span>
 
-        <span class="brand__name">
-          GYM<strong>TRACKER</strong>
-        </span>
+        <span class="brand__name"> GYM<strong>TRACKER</strong> </span>
       </a>
 
       <button
@@ -71,9 +60,11 @@
         <span>Workouts</span>
       </a>
 
-      <div
-        class="navigation__item navigation__item--disabled"
-        title="Progress tracking will be added in the next feature"
+      <a
+        class="navigation__item"
+        routerLink="/progress"
+        routerLinkActive="navigation__item--active"
+        (click)="closeMobileNavigation()"
       >
         <svg viewBox="0 0 24 24">
           <path d="M5 19V9" />
@@ -82,8 +73,7 @@
         </svg>
 
         <span>Progress</span>
-        <small>Soon</small>
-      </div>
+      </a>
     </nav>
 
     <div class="sidebar__footer">
@@ -139,9 +129,7 @@
         </svg>
       </button>
 
-      <a class="mobile-header__brand" routerLink="/dashboard">
-        GYM<strong>TRACKER</strong>
-      </a>
+      <a class="mobile-header__brand" routerLink="/dashboard"> GYM<strong>TRACKER</strong> </a>
 
       <div class="mobile-header__avatar">
         {{ authService.currentUser()?.firstName?.charAt(0) }}

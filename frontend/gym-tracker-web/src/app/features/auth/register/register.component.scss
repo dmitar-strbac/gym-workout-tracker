@@ -5,3 +5,114 @@
   width: 100%;
   padding-block: 18px;
 }
+
+.password-requirements {
+  padding: 14px;
+  border: 1px solid rgba(21, 26, 30, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(236, 238, 234, 0.72));
+}
+
+.password-requirements__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.password-requirements__header > span:first-child {
+  color: var(--color-text);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.035em;
+}
+
+.password-requirements__progress {
+  min-width: 34px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  background: rgba(21, 26, 30, 0.06);
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-align: center;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.password-requirements__progress--complete {
+  color: #526f15;
+  background: rgba(185, 255, 66, 0.25);
+}
+
+.password-requirements__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 14px;
+}
+
+.password-requirement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #899097;
+  font-size: 0.64rem;
+  line-height: 1.4;
+  transition: color 160ms ease;
+}
+
+.password-requirement__icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #cbd0cc;
+  border-radius: 999px;
+  color: #586063;
+  background: rgba(255, 255, 255, 0.5);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.password-requirement__icon > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #a8aeaa;
+}
+
+.password-requirement__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.password-requirement__icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.password-requirement--valid {
+  color: #526f15;
+}
+
+.password-requirement--valid .password-requirement__icon {
+  border-color: rgba(113, 157, 32, 0.35);
+  color: #526f15;
+  background: rgba(185, 255, 66, 0.25);
+  box-shadow: 0 4px 12px rgba(113, 157, 32, 0.1);
+}
+
+@media (max-width: 480px) {
+  .password-requirements__grid {
+    grid-template-columns: 1fr;
+  }
+}

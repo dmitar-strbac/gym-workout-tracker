@@ -1,0 +1,65 @@
+<article class="week-card" [class.week-card--empty]="isEmpty()">
+  <header class="week-card__header">
+    <div>
+      <span class="week-card__number"> Week {{ week().weekNumber }} </span>
+
+      <strong>{{ dateRangeLabel() }}</strong>
+    </div>
+
+    @if (isEmpty()) {
+      <span class="week-card__status"> No activity </span>
+    } @else {
+      <span class="week-card__status week-card__status--active"> Active week </span>
+    }
+  </header>
+
+  <div class="week-card__primary">
+    <div>
+      <span>Duration</span>
+      <strong>{{ durationLabel() }}</strong>
+    </div>
+
+    <div>
+      <span>Workouts</span>
+      <strong>{{ week().workoutCount }}</strong>
+    </div>
+  </div>
+
+  <div class="week-card__ratings">
+    <div class="rating">
+      <div class="rating__header">
+        <span>Difficulty</span>
+
+        <strong>
+          @if (week().averageDifficulty === null) {
+            —
+          } @else {
+            {{ formatAverage(week().averageDifficulty) }}/10
+          }
+        </strong>
+      </div>
+
+      <div class="rating__track">
+        <span [style.width.%]="getRatingWidth(week().averageDifficulty)"></span>
+      </div>
+    </div>
+
+    <div class="rating">
+      <div class="rating__header">
+        <span>Fatigue</span>
+
+        <strong>
+          @if (week().averageFatigue === null) {
+            —
+          } @else {
+            {{ formatAverage(week().averageFatigue) }}/10
+          }
+        </strong>
+      </div>
+
+      <div class="rating__track">
+        <span [style.width.%]="getRatingWidth(week().averageFatigue)"></span>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,63 @@
+.progress-skeleton {
+  display: grid;
+  gap: 28px;
+}
+
+.progress-skeleton__overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.progress-skeleton__weeks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skeleton {
+  display: block;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.065),
+    rgba(255, 255, 255, 0.025)
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.4s linear infinite;
+}
+
+.skeleton--summary {
+  height: 150px;
+}
+
+.skeleton--chart {
+  height: 350px;
+}
+
+.skeleton--week {
+  height: 240px;
+}
+
+@keyframes skeleton-pulse {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .progress-skeleton__overview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .progress-skeleton__weeks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .progress-skeleton__weeks {
+    grid-template-columns: 1fr;
+  }
+}

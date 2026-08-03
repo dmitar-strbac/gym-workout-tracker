@@ -40,51 +40,51 @@
   justify-content: center;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  background: rgba(255,255,255,.03);
-  color: rgba(255,255,255,.58);
-  font-size: .72rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
   gap: 8px;
   transition:
-      background .18s ease,
-      border-color .18s ease,
-      color .18s ease,
-      transform .18s ease;
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .filter-option svg {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 
 .filter-option svg path,
 .filter-option svg circle {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .filter-option:hover {
-  background: rgba(255,255,255,.055);
-  border-color: rgba(255,255,255,.12);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.12);
   color: white;
 
   transform: translateY(-1px);
 }
 
 .filter-option--active {
-  background: rgba(185,255,66,.08);
-  border-color: rgba(185,255,66,.22);
+  background: rgba(185, 255, 66, 0.08);
+  border-color: rgba(185, 255, 66, 0.22);
   color: var(--color-accent);
   box-shadow:
-      inset 0 0 0 1px rgba(185,255,66,.05),
-      0 8px 22px rgba(185,255,66,.08);
+    inset 0 0 0 1px rgba(185, 255, 66, 0.05),
+    0 8px 22px rgba(185, 255, 66, 0.08);
 }
 
 .filter-option--active:hover {

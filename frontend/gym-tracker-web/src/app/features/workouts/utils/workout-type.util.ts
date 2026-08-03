@@ -6,10 +6,7 @@ export interface WorkoutTypePresentation {
   description: string;
 }
 
-const PRESENTATIONS: Record<
-  WorkoutType,
-  WorkoutTypePresentation
-> = {
+const PRESENTATIONS: Record<WorkoutType, WorkoutTypePresentation> = {
   cardio: {
     label: 'Cardio',
     shortLabel: 'Cardio',
@@ -27,14 +24,10 @@ const PRESENTATIONS: Record<
   },
 };
 
-export function getWorkoutTypePresentation(
-  type: WorkoutType,
-): WorkoutTypePresentation {
+export function getWorkoutTypePresentation(type: WorkoutType): WorkoutTypePresentation {
   return PRESENTATIONS[type];
 }
 
-export function getWorkoutTypeLabel(
-  type: WorkoutType,
-): string {
+export function getWorkoutTypeLabel(type: WorkoutType): string {
   return getWorkoutTypePresentation(type).label;
 }

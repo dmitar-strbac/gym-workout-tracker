@@ -7,17 +7,9 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { WorkoutRequest } from '../../models/workout-request.model';
-import {
-  WORKOUT_TYPES,
-  WorkoutType,
-} from '../../models/workout-type.model';
+import { WORKOUT_TYPES, WorkoutType } from '../../models/workout-type.model';
 import { Workout } from '../../models/workout.model';
 import { getWorkoutTypeLabel } from '../../utils/workout-type.util';
 
@@ -48,70 +40,39 @@ export class WorkoutFormDialogComponent {
 
   readonly workoutTypes = WORKOUT_TYPES;
 
-  readonly difficultyValues = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-  ];
+  readonly difficultyValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-  readonly fatigueValues = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-  ];
+  readonly fatigueValues = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   readonly notesLength = signal(0);
 
-  readonly editing = computed(
-    () => this.workout() !== null,
-  );
+  readonly editing = computed(() => this.workout() !== null);
 
   readonly form = new FormGroup<WorkoutForm>({
-    type: new FormControl<WorkoutType>(
-      'strengthTraining',
-      {
-        nonNullable: true,
-        validators: [Validators.required],
-      },
-    ),
+    type: new FormControl<WorkoutType>('strengthTraining', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
     durationMinutes: new FormControl(60, {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.min(1),
-        Validators.max(1440),
-      ],
+      validators: [Validators.required, Validators.min(1), Validators.max(1440)],
     }),
     caloriesBurned: new FormControl(0, {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.min(0),
-        Validators.max(10000),
-      ],
+      validators: [Validators.required, Validators.min(0), Validators.max(10000)],
     }),
     difficulty: new FormControl(5, {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.min(1),
-        Validators.max(10),
-      ],
+      validators: [Validators.required, Validators.min(1), Validators.max(10)],
     }),
     fatigue: new FormControl(5, {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.min(1),
-        Validators.max(10),
-      ],
+      validators: [Validators.required, Validators.min(1), Validators.max(10)],
     }),
-    performedAt: new FormControl(
-      getCurrentLocalDateTime(),
-      {
-        nonNullable: true,
-        validators: [
-          Validators.required,
-          notInFutureValidator,
-        ],
-      },
-    ),
+    performedAt: new FormControl(getCurrentLocalDateTime(), {
+      nonNullable: true,
+      validators: [Validators.required, notInFutureValidator],
+    }),
     notes: new FormControl('', {
       nonNullable: true,
       validators: [Validators.maxLength(1000)],
@@ -129,15 +90,11 @@ export class WorkoutFormDialogComponent {
           caloriesBurned: workout.caloriesBurned,
           difficulty: workout.difficulty,
           fatigue: workout.fatigue,
-          performedAt: toLocalDateTimeInput(
-            workout.performedAt,
-          ),
+          performedAt: toLocalDateTimeInput(workout.performedAt),
           notes: workout.notes ?? '',
         });
 
-        this.notesLength.set(
-          workout.notes?.length ?? 0,
-        );
+        this.notesLength.set(workout.notes?.length ?? 0);
 
         return;
       }
@@ -161,9 +118,7 @@ export class WorkoutFormDialogComponent {
   }
 
   updateNotesLength(): void {
-    this.notesLength.set(
-      this.form.controls.notes.value.length,
-    );
+    this.notesLength.set(this.form.controls.notes.value.length);
   }
 
   close(): void {
@@ -186,9 +141,7 @@ export class WorkoutFormDialogComponent {
       caloriesBurned: value.caloriesBurned,
       difficulty: value.difficulty,
       fatigue: value.fatigue,
-      performedAt: new Date(
-        value.performedAt,
-      ).toISOString(),
+      performedAt: new Date(value.performedAt).toISOString(),
       notes: value.notes.trim() || null,
     };
 
@@ -200,27 +153,19 @@ function getCurrentLocalDateTime(): string {
   return toLocalDateTimeInput(new Date().toISOString());
 }
 
-function toLocalDateTimeInput(
-  isoValue: string,
-): string {
+function toLocalDateTimeInput(isoValue: string): string {
   const date = new Date(isoValue);
   const offset = date.getTimezoneOffset() * 60_000;
 
-  return new Date(date.getTime() - offset)
-    .toISOString()
-    .slice(0, 16);
+  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
 
-function notInFutureValidator(
-  control: FormControl<string>,
-): Record<string, boolean> | null {
+function notInFutureValidator(control: FormControl<string>): Record<string, boolean> | null {
   if (!control.value) {
     return null;
   }
 
   const selectedDate = new Date(control.value);
 
-  return selectedDate.getTime() > Date.now()
-    ? { futureDate: true }
-    : null;
+  return selectedDate.getTime() > Date.now() ? { futureDate: true } : null;
 }

@@ -1,16 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import {
-  computed,
-  inject,
-  Injectable,
-  signal,
-} from '@angular/core';
-import {
-  catchError,
-  Observable,
-  of,
-  tap,
-} from 'rxjs';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { catchError, Observable, of, tap } from 'rxjs';
 import { LoginRequest } from '../../../features/auth/models/login-request.model';
 import { RegisterRequest } from '../../../features/auth/models/register-request.model';
 import { AuthenticationResponse } from '../models/authentication-response.model';
@@ -30,42 +20,22 @@ export class AuthService {
 
   readonly currentUser = this.currentUserState.asReadonly();
 
-  readonly isAuthenticated = computed(
-    () => this.currentUserState() !== null,
-  );
+  readonly isAuthenticated = computed(() => this.currentUserState() !== null);
 
   readonly displayName = computed(() => {
     const user = this.currentUserState();
 
-    return user
-      ? `${user.firstName} ${user.lastName}`
-      : '';
+    return user ? `${user.firstName} ${user.lastName}` : '';
   });
 
-  login(
-    request: LoginRequest,
-  ): Observable<AuthenticationResponse> {
+  login(request: LoginRequest): Observable<AuthenticationResponse> {
     return this.http
-      .post<AuthenticationResponse>(
-        `${AUTH_API_URL}/login`,
-        request,
-      )
-      .pipe(
-        tap((response) => this.establishSession(response)),
-      );
+      .post<AuthenticationResponse>(`${AUTH_API_URL}/login`, request)
+      .pipe(tap((response) => this.establishSession(response)));
   }
 
-  register(
-    request: RegisterRequest,
-  ): Observable<AuthenticationResponse> {
-    return this.http
-      .post<AuthenticationResponse>(
-        `${AUTH_API_URL}/register`,
-        request,
-      )
-      .pipe(
-        tap((response) => this.establishSession(response)),
-      );
+  register(request: RegisterRequest): Observable<AuthenticationResponse> {
+    return this.http.post<AuthenticationResponse>(`${AUTH_API_URL}/register`, request);
   }
 
   restoreSession(): Observable<User | null> {
@@ -74,15 +44,13 @@ export class AuthService {
       return of(null);
     }
 
-    return this.http
-      .get<User>(`${AUTH_API_URL}/me`)
-      .pipe(
-        tap((user) => this.currentUserState.set(user)),
-        catchError(() => {
-          this.clearSession();
-          return of(null);
-        }),
-      );
+    return this.http.get<User>(`${AUTH_API_URL}/me`).pipe(
+      tap((user) => this.currentUserState.set(user)),
+      catchError(() => {
+        this.clearSession();
+        return of(null);
+      }),
+    );
   }
 
   clearSession(): void {
@@ -98,9 +66,7 @@ export class AuthService {
     return this.tokenStorage.hasValidSession();
   }
 
-  private establishSession(
-    response: AuthenticationResponse,
-  ): void {
+  private establishSession(response: AuthenticationResponse): void {
     this.tokenStorage.saveSession(response);
     this.currentUserState.set(response.user);
   }

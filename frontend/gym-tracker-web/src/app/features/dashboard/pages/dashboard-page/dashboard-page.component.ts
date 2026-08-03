@@ -21,30 +21,21 @@ import { getWorkoutTypeLabel } from '../../../workouts/utils/workout-type.util';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardPageComponent implements OnInit {
-  private readonly workoutService =
-    inject(WorkoutService);
+  private readonly workoutService = inject(WorkoutService);
 
   readonly authService = inject(AuthService);
 
   readonly workouts = signal<Workout[]>([]);
   readonly loading = signal(true);
 
-  readonly recentWorkouts = computed(() =>
-    this.workouts().slice(0, 3),
-  );
+  readonly recentWorkouts = computed(() => this.workouts().slice(0, 3));
 
   readonly totalDuration = computed(() =>
-    this.workouts().reduce(
-      (sum, workout) => sum + workout.durationMinutes,
-      0,
-    ),
+    this.workouts().reduce((sum, workout) => sum + workout.durationMinutes, 0),
   );
 
   readonly totalCalories = computed(() =>
-    this.workouts().reduce(
-      (sum, workout) => sum + workout.caloriesBurned,
-      0,
-    ),
+    this.workouts().reduce((sum, workout) => sum + workout.caloriesBurned, 0),
   );
 
   ngOnInit(): void {

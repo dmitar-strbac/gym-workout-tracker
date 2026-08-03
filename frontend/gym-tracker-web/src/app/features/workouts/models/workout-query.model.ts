@@ -6,8 +6,4 @@ export interface WorkoutQuery {
   to?: string;
 }
 
-export type WorkoutPeriod =
-  | 'all'
-  | 'last7Days'
-  | 'last30Days'
-  | 'thisMonth';
+export type WorkoutPeriod = 'all' | 'last7Days' | 'last30Days' | 'thisMonth';

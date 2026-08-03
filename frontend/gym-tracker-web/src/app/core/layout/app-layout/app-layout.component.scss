@@ -7,12 +7,7 @@
   min-height: 100dvh;
   color: #f6f8f4;
   background:
-    radial-gradient(
-      circle at 85% 0,
-      rgba(185, 255, 66, 0.07),
-      transparent 28rem
-    ),
-    #0c1116;
+    radial-gradient(circle at 85% 0, rgba(185, 255, 66, 0.07), transparent 28rem), #0c1116;
 }
 
 .sidebar {
@@ -130,7 +125,7 @@
   height: 20px;
 }
 
-.navigation__item:hover:not(.navigation__item--disabled) {
+.navigation__item:hover:not(.navigation__item--active) {
   color: white;
   background: rgba(255, 255, 255, 0.05);
 }
@@ -142,20 +137,9 @@
 
 .navigation__item--active:hover {
   color: #11170b;
-  background: var(--color-accent);
-}
-
-.navigation__item--disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-
-.navigation__item small {
-  padding: 4px 7px;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 0.56rem;
+  background: #c6ff62;
+  box-shadow: 0 8px 22px rgba(185, 255, 66, 0.12);
+  transform: translateY(-1px);
 }
 
 .sidebar__footer {

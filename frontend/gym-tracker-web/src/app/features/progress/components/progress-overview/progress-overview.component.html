@@ -1,0 +1,80 @@
+<section class="overview-grid" aria-label="Monthly progress overview">
+  <article class="overview-card">
+    <div class="overview-card__header">
+      <span>Total duration</span>
+
+      <span class="overview-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 8v5l3 2" />
+        </svg>
+      </span>
+    </div>
+
+    <strong>{{ durationLabel() }}</strong>
+    <small>Time spent training</small>
+  </article>
+
+  <article class="overview-card">
+    <div class="overview-card__header">
+      <span>Workouts</span>
+
+      <span class="overview-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9v6" />
+          <path d="M8 6v12" />
+          <path d="M16 6v12" />
+          <path d="M20 9v6" />
+          <path d="M8 12h8" />
+        </svg>
+      </span>
+    </div>
+
+    <strong>{{ summary().workoutCount }}</strong>
+    <small>
+      Across {{ summary().activeWeekCount }}
+      active
+      {{ summary().activeWeekCount === 1 ? 'week' : 'weeks' }}
+    </small>
+  </article>
+
+  <article class="overview-card">
+    <div class="overview-card__header">
+      <span>Avg. difficulty</span>
+
+      <span class="overview-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 17 9 9l3 4 3-7 4 11" />
+        </svg>
+      </span>
+    </div>
+
+    <strong>
+      {{ formatAverage(summary().averageDifficulty) }}
+    </strong>
+
+    <small>Average training intensity</small>
+  </article>
+
+  <article class="overview-card">
+    <div class="overview-card__header">
+      <span>Avg. fatigue</span>
+
+      <span class="overview-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v4" />
+          <path d="M12 17v4" />
+          <path d="M3 12h4" />
+          <path d="M17 12h4" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+      </span>
+    </div>
+
+    <strong>
+      {{ formatAverage(summary().averageFatigue) }}
+    </strong>
+
+    <small>Average post-workout feeling</small>
+  </article>
+</section>

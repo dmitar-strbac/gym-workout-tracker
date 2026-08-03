@@ -24,15 +24,9 @@ export class TokenStorageService {
       return;
     }
 
-    localStorage.setItem(
-      ACCESS_TOKEN_KEY,
-      response.accessToken,
-    );
+    localStorage.setItem(ACCESS_TOKEN_KEY, response.accessToken);
 
-    localStorage.setItem(
-      EXPIRES_AT_KEY,
-      response.expiresAtUtc,
-    );
+    localStorage.setItem(EXPIRES_AT_KEY, response.expiresAtUtc);
   }
 
   clearSession(): void {

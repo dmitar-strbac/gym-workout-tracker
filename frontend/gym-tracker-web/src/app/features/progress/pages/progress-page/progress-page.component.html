@@ -1,0 +1,100 @@
+<header class="page-header">
+  <div>
+    <p class="page-header__eyebrow">Monthly insights</p>
+
+    <h1>Your progress.</h1>
+
+    <p class="page-header__description">
+      Review your weekly consistency, training volume and perceived workout intensity.
+    </p>
+  </div>
+
+  <app-month-selector
+    [year]="selectedYear()"
+    [month]="selectedMonth()"
+    (monthChanged)="changeMonth($event)"
+  />
+</header>
+
+@if (loading()) {
+  <div class="progress-content">
+    <app-progress-skeleton />
+  </div>
+} @else if (loadError()) {
+  <section class="state-card state-card--error">
+    <span class="state-card__icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v5" />
+        <path d="M12 17h.01" />
+      </svg>
+    </span>
+
+    <h2>Could not load progress</h2>
+
+    <p>{{ loadError() }}</p>
+
+    <button type="button" (click)="loadProgress()">Try again</button>
+  </section>
+} @else if (progress(); as monthlyProgress) {
+  <div class="progress-content">
+    <section class="progress-intro">
+      <div>
+        <span>Monthly overview</span>
+        <h2>{{ monthLabel() }}</h2>
+      </div>
+
+      @if (hasActivity()) {
+        <p>Your weekly activity and training effort for the selected month.</p>
+      } @else {
+        <p>No workouts were recorded during this month.</p>
+      }
+    </section>
+
+    <app-progress-overview [weeks]="monthlyProgress.weeks" />
+
+    @if (!hasActivity()) {
+      <section class="empty-month">
+        <span class="empty-month__icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9v6" />
+            <path d="M8 6v12" />
+            <path d="M16 6v12" />
+            <path d="M20 9v6" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+
+        <div>
+          <h2>No activity this month</h2>
+
+          <p>
+            Weekly placeholders are still shown below so the calendar structure remains consistent.
+          </p>
+        </div>
+      </section>
+    }
+
+    <app-progress-chart [weeks]="monthlyProgress.weeks" />
+
+    <section class="weekly-section">
+      <header class="weekly-section__header">
+        <div>
+          <h2>Weekly breakdown</h2>
+
+          <p>
+            {{ monthlyProgress.weeks.length }}
+            calendar
+            {{ monthlyProgress.weeks.length === 1 ? 'week' : 'weeks' }}
+          </p>
+        </div>
+      </header>
+
+      <div class="weekly-grid">
+        @for (week of monthlyProgress.weeks; track week.weekNumber) {
+          <app-weekly-progress-card [week]="week" />
+        }
+      </div>
+    </section>
+  </div>
+}

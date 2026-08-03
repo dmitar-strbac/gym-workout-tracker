@@ -27,13 +27,12 @@
 .skeleton {
   display: block;
   border-radius: 8px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.035),
-      rgba(255, 255, 255, 0.075),
-      rgba(255, 255, 255, 0.035)
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.035)
+  );
   background-size: 200% 100%;
   animation: skeleton-pulse 1.4s linear infinite;
 }
