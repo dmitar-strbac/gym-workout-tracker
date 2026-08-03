@@ -1,0 +1,15 @@
+<div class="progress-skeleton">
+  <div class="progress-skeleton__overview">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <span class="skeleton skeleton--summary"></span>
+    }
+  </div>
+
+  <span class="skeleton skeleton--chart"></span>
+
+  <div class="progress-skeleton__weeks">
+    @for (item of [1, 2, 3, 4, 5]; track item) {
+      <span class="skeleton skeleton--week"></span>
+    }
+  </div>
+</div>

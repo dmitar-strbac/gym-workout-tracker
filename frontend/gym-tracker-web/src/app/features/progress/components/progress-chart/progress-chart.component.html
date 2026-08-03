@@ -1,0 +1,35 @@
+<section class="chart-card">
+  <header class="chart-card__header">
+    <div>
+      <p>Weekly activity</p>
+      <h2>Training duration</h2>
+    </div>
+
+    <div class="chart-card__legend">
+      <span></span>
+      Duration per week
+    </div>
+  </header>
+
+  <div class="chart" aria-label="Weekly workout duration chart">
+    @for (week of weeks(); track week.weekNumber) {
+      <article class="chart__column" [class.chart__column--empty]="week.workoutCount === 0">
+        <span class="chart__value">
+          {{ getDurationLabel(week.totalDurationMinutes) }}
+        </span>
+
+        <div class="chart__track">
+          <span class="chart__bar" [style.height.%]="getBarHeight(week)"></span>
+        </div>
+
+        <div class="chart__label">
+          <strong> Week {{ week.weekNumber }} </strong>
+
+          <span>
+            {{ getWeekLabel(week) }}
+          </span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

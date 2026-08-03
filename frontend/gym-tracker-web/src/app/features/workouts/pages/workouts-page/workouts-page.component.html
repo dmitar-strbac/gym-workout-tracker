@@ -1,0 +1,189 @@
+<header class="page-header">
+  <div>
+    <p class="page-header__eyebrow">Training history</p>
+
+    <h1>Your workouts.</h1>
+
+    <p class="page-header__description">
+      Record every session and keep a clear view of your training activity.
+    </p>
+  </div>
+
+  <button class="create-workout-button" type="button" (click)="openCreateDialog()">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+    </svg>
+
+    New workout
+  </button>
+</header>
+
+<section class="summary-grid" aria-label="Workout summary">
+  <article>
+    <span class="summary-card__label"> Workouts </span>
+
+    <strong>{{ workouts().length }}</strong>
+
+    <small>Matching current filters</small>
+  </article>
+
+  <article>
+    <span class="summary-card__label"> Total duration </span>
+
+    <strong>{{ totalDurationLabel() }}</strong>
+
+    <small>Time spent training</small>
+  </article>
+
+  <article>
+    <span class="summary-card__label"> Calories </span>
+
+    <strong>{{ totalCalories() }}</strong>
+
+    <small>Estimated calories burned</small>
+  </article>
+
+  <article>
+    <span class="summary-card__label"> Avg. difficulty </span>
+
+    <strong>{{ averageDifficulty() }}/10</strong>
+
+    <small>Average training intensity</small>
+  </article>
+</section>
+
+<app-workout-filters
+  [selectedType]="selectedType()"
+  [selectedPeriod]="selectedPeriod()"
+  (typeChanged)="changeType($event)"
+  (periodChanged)="changePeriod($event)"
+/>
+
+<section class="workout-section">
+  <div class="workout-section__header">
+    <div>
+      <h2>Workout history</h2>
+      <p>
+        {{ workouts().length }}
+        {{ workouts().length === 1 ? 'session' : 'sessions' }}
+      </p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <app-workout-list-skeleton />
+  } @else if (loadError()) {
+    <div class="state-card state-card--error">
+      <span class="state-card__icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v5" />
+          <path d="M12 17h.01" />
+        </svg>
+      </span>
+
+      <h3>Could not load workouts</h3>
+      <p>{{ loadError() }}</p>
+
+      <button type="button" (click)="loadWorkouts()">Try again</button>
+    </div>
+  } @else if (workouts().length === 0) {
+    <div class="state-card">
+      <span class="state-card__icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9v6" />
+          <path d="M8 6v12" />
+          <path d="M16 6v12" />
+          <path d="M20 9v6" />
+          <path d="M8 12h8" />
+        </svg>
+      </span>
+
+      <h3>No workouts found</h3>
+
+      <p>Record your first workout or change the current filters to see more sessions.</p>
+
+      <button type="button" (click)="openCreateDialog()">Record a workout</button>
+    </div>
+  } @else {
+    <div class="workout-grid">
+      @for (workout of visibleWorkouts(); track workout.id) {
+        <app-workout-card
+          [workout]="workout"
+          (editRequested)="openEditDialog($event)"
+          (deleteRequested)="requestDelete($event)"
+        />
+      }
+    </div>
+
+    @if (hasMoreWorkouts() || canShowLess()) {
+      <div class="workout-pagination">
+        <p>
+          Showing
+          <strong>{{ visibleWorkouts().length }}</strong>
+          of
+          <strong>{{ workouts().length }}</strong>
+          workouts
+        </p>
+
+        <div class="workout-pagination__actions">
+          @if (canShowLess()) {
+            <button
+              class="workout-pagination__button workout-pagination__button--secondary"
+              type="button"
+              (click)="showLess()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 14 5-5 5 5" />
+              </svg>
+
+              Show less
+            </button>
+          }
+
+          @if (hasMoreWorkouts()) {
+            <button
+              class="workout-pagination__button workout-pagination__button--primary"
+              type="button"
+              (click)="loadMore()"
+            >
+              Load more
+
+              <span>
+                {{
+                  remainingWorkoutCount() > workoutsPerLoad
+                    ? workoutsPerLoad
+                    : remainingWorkoutCount()
+                }}
+              </span>
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  }
+</section>
+
+@if (formOpen()) {
+  <app-workout-form-dialog
+    [workout]="editingWorkout()"
+    [submitting]="formSubmitting()"
+    [serverError]="formError()"
+    (closed)="closeFormDialog()"
+    (submitted)="saveWorkout($event)"
+  />
+}
+
+@if (deletingWorkout(); as workout) {
+  <app-delete-workout-dialog
+    [workout]="workout"
+    [deleting]="deleting()"
+    (cancelled)="cancelDelete()"
+    (confirmed)="confirmDelete()"
+  />
+}

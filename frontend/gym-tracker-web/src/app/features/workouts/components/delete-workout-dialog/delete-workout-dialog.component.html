@@ -1,0 +1,48 @@
+<div class="delete-backdrop">
+  <section
+    class="delete-dialog"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="delete-dialog-title"
+    aria-describedby="delete-dialog-description"
+  >
+    <span class="delete-dialog__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 7h14" />
+        <path d="M9 7V4h6v3" />
+        <path d="m7 7 1 13h8l1-13" />
+      </svg>
+    </span>
+
+    <h2 id="delete-dialog-title">Delete this workout?</h2>
+
+    <p id="delete-dialog-description">
+      The {{ workoutTypeLabel.toLowerCase() }} session will be permanently removed from your workout
+      history. This action cannot be undone.
+    </p>
+
+    <div class="delete-dialog__actions">
+      <button
+        class="delete-dialog__cancel"
+        type="button"
+        [disabled]="deleting()"
+        (click)="cancelled.emit()"
+      >
+        Keep workout
+      </button>
+
+      <button
+        class="delete-dialog__confirm"
+        type="button"
+        [disabled]="deleting()"
+        (click)="confirmed.emit()"
+      >
+        @if (deleting()) {
+          Deleting...
+        } @else {
+          Delete workout
+        }
+      </button>
+    </div>
+  </section>
+</div>

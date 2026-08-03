@@ -1,0 +1,86 @@
+<section class="filters" aria-label="Workout filters">
+  <div class="filters__group">
+    <span class="filters__label">Workout type</span>
+
+    <div class="filter-options">
+      <button
+        class="filter-option"
+        type="button"
+        [class.filter-option--active]="selectedType() === null"
+        (click)="typeChanged.emit(null)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 7h14" />
+          <path d="M5 12h14" />
+          <path d="M5 17h14" />
+        </svg>
+
+        <span>All</span>
+      </button>
+
+      @for (type of workoutTypes; track type) {
+        <button
+          class="filter-option"
+          type="button"
+          [class.filter-option--active]="selectedType() === type"
+          (click)="typeChanged.emit(type)"
+        >
+          @switch (type) {
+            @case ('cardio') {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h4l2-5 4 10 2-5h6" />
+              </svg>
+            }
+
+            @case ('strengthTraining') {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6" />
+                <path d="M8 6v12" />
+                <path d="M16 6v12" />
+                <path d="M20 9v6" />
+                <path d="M8 12h8" />
+              </svg>
+            }
+
+            @case ('flexibility') {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="5" r="2" />
+                <path d="M12 8v5" />
+                <path d="m12 10-5 3" />
+                <path d="m12 10 5 3" />
+                <path d="m12 13-4 6" />
+                <path d="m12 13 4 6" />
+              </svg>
+            }
+          }
+
+          <span>{{ getTypeLabel(type) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="filters__group">
+    <label class="filters__label" for="workout-period"> Period </label>
+
+    <div class="select-wrapper">
+      <select
+        id="workout-period"
+        [value]="selectedPeriod()"
+        (change)="periodChanged.emit($any($event.target).value)"
+      >
+        <option value="all">All time</option>
+
+        <option value="last7Days">Last 7 days</option>
+
+        <option value="last30Days">Last 30 days</option>
+
+        <option value="thisMonth">This month</option>
+      </select>
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m8 10 4 4 4-4" />
+      </svg>
+    </div>
+  </div>
+</section>

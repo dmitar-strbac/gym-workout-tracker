@@ -1,0 +1,81 @@
+<header class="dashboard-hero">
+  <div>
+    <p class="dashboard-hero__eyebrow">Training overview</p>
+
+    <h1>
+      Welcome back,
+      {{ authService.currentUser()?.firstName }}.
+    </h1>
+
+    <p>Keep building momentum. Every recorded session makes your progress easier to understand.</p>
+  </div>
+
+  <a class="dashboard-hero__action" routerLink="/workouts">
+    View workouts
+
+    <svg viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+      <path d="m14 7 5 5-5 5" />
+    </svg>
+  </a>
+</header>
+
+<section class="dashboard-summary">
+  <article>
+    <span>Last 30 days</span>
+    <strong>{{ workouts().length }}</strong>
+    <small>Workout sessions</small>
+  </article>
+
+  <article>
+    <span>Training time</span>
+    <strong>{{ totalDuration() }}m</strong>
+    <small>Total workout duration</small>
+  </article>
+
+  <article>
+    <span>Calories</span>
+    <strong>{{ totalCalories() }}</strong>
+    <small>Estimated burned</small>
+  </article>
+</section>
+
+<section class="recent-section">
+  <div class="recent-section__header">
+    <div>
+      <h2>Recent workouts</h2>
+      <p>Your latest recorded sessions</p>
+    </div>
+
+    <a routerLink="/workouts">View all</a>
+  </div>
+
+  @if (loading()) {
+    <div class="dashboard-loading"></div>
+  } @else if (recentWorkouts().length === 0) {
+    <div class="dashboard-empty">
+      <h3>Your workout history starts here.</h3>
+      <p>Record your first session and begin tracking your consistency.</p>
+      <a routerLink="/workouts">Record workout</a>
+    </div>
+  } @else {
+    <div class="recent-list">
+      @for (workout of recentWorkouts(); track workout.id) {
+        <article>
+          <span class="recent-list__indicator" [attr.data-type]="workout.type"></span>
+
+          <div>
+            <strong>{{ getTypeLabel(workout) }}</strong>
+            <time>
+              {{ workout.performedAt | date: 'MMM d, yyyy · HH:mm' }}
+            </time>
+          </div>
+
+          <span> {{ workout.durationMinutes }} min </span>
+
+          <span> {{ workout.caloriesBurned }} kcal </span>
+        </article>
+      }
+    </div>
+  }
+</section>
